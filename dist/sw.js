@@ -1,8 +1,8 @@
-const VERSION='public-0.1.0';
+const VERSION='public-2.21.0';
 const BASE=new URL('./',self.location.href).href;
 const PREFIX='sudoku-public:'+new URL(BASE).pathname+':';
 const CACHE=PREFIX+VERSION;
-const ASSETS=["./","index.html","style.css","manifest.webmanifest","js/academy.js","js/app.js","js/catalog.js","js/coach.js","js/features.js","js/hint-board.js","js/history-status.js","js/journal.js","js/lesson-examples.js","js/mistake-corrections.js","js/navigation.js","js/puzzle-worker.js","js/state.js","js/statistics.js","js/themes.js","js/training.js","js/engine.js","icons/icon.svg","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png"].map(p=>new URL(p,BASE).href);
+const ASSETS=["./","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","index.html","js/academy.js","js/app.js","js/catalog.js","js/coach.js","js/engine.js","js/features.js","js/hint-board.js","js/history-status.js","js/journal.js","js/lesson-examples.js","js/mistake-corrections.js","js/navigation.js","js/puzzle-worker.js","js/state.js","js/statistics.js","js/themes.js","js/training.js","manifest.webmanifest","style.css"].map(p=>new URL(p,BASE).href);
 const PROTOCOL=2;
 const isUsable=response=>response instanceof Response&&response.ok;
 let preparing=null;
@@ -32,7 +32,10 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
   }catch{}
 })()));
 self.addEventListener('message',event=>{
-  if(event.data?.type==='ACTIVATE')event.waitUntil(self.skipWaiting());
+  if(event.data?.type==='ACTIVATE')event.waitUntil((async()=>{
+    const data=await prepare();
+    if(data.ready)await self.skipWaiting();
+  })());
   if(['STATUS','PREPARE'].includes(event.data?.type))event.waitUntil((async()=>{
     event.ports[0]?.postMessage(await (event.data.type==='PREPARE'?prepare():status()));
   })());

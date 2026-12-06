@@ -1,4 +1,4 @@
-// Original Sudoku engine. No network services or runtime dependencies.
+// Original GINS Sudoku engine. No network services or runtime dependencies.
 export const ALL = 0x3fe;
 export const digits = mask => Array.from({length: 9}, (_, i) => i + 1).filter(n => mask & (1 << n));
 export const countBits = mask => { let n = 0; while (mask) { mask &= mask - 1; n++; } return n; };

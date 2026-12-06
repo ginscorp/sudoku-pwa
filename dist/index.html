@@ -9,21 +9,27 @@
   <meta name="apple-mobile-web-app-title" content="Судоку">
   <meta name="description" content="Судоку: семь уровней, школа, история игры и офлайн без рекламы.">
   <meta name="robots" content="noindex,nofollow">
-  <title>Судоку</title>
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <title>Судоку — GINS</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="./icons/sudoku-frontal-v5.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="./icons/sudoku-frontal-v5-16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="./icons/sudoku-frontal-v5-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./icons/sudoku-frontal-v5-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/sudoku-frontal-v5-safe-180.png" sizes="180x180">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main class="app" id="app">
     <header class="topbar">
-      <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><span class="brandname">SUDOKU</span><h1>Судоку<span>.</span></h1></div></div>
+      <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><span class="brandname">GINS</span><h1>Судоку<span>.</span></h1></div></div>
       <nav class="top-actions" aria-label="Меню"><button class="icon-button" id="learn-button" aria-label="Обучение судоку" data-icon="book"></button><button class="icon-button" id="stats-button" aria-label="Статистика" data-icon="chart"></button><button class="icon-button" id="settings-button" aria-label="Настройки и оформление" data-icon="settings"></button></nav>
     </header>
     <section class="game-meta" aria-label="Текущая партия">
       <button class="difficulty" id="new-button" aria-label="Новая игра и уровень сложности"><span class="difficulty-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="level-label">Максимальный</span><span data-icon="chevron"></span></button>
-      <button class="timer" id="pause-button" aria-label="Приостановить игру"><span id="timer">00:00</span><span data-icon="pause"></span></button>
+      <div class="game-status">
+        <span class="mistake-count" id="mistake-count" role="status" aria-atomic="true" hidden>Ошибки: <strong id="mistake-total">—</strong></span>
+        <button class="timer" id="pause-button" aria-label="Приостановить игру"><span id="timer">00:00</span><span data-icon="pause"></span></button>
+      </div>
     </section>
     <section class="board-wrap" aria-label="Игровое поле">
       <div id="board" class="board" role="group" aria-label="Судоку, 9 строк и 9 столбцов"></div>
@@ -45,11 +51,11 @@
       <div id="numpad" class="numpad"></div>
     </section>
     <footer class="statusbar"><button id="offline-button" class="quiet"><i class="status-dot" id="offline-dot"></i><span id="offline-label">Подготовка офлайн</span></button><span id="save-label">На вашем устройстве</span></footer>
-    <button id="account-button" class="sync-status" aria-label="Локальные данные и история">История</button>
+    <button id="account-button" class="sync-status" aria-label="Локальные данные">Данные</button>
     <button class="update-notice" id="update-button" hidden>Доступна новая версия · обновить</button>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <dialog id="sheet"><div class="sheet-inner"><div class="sheet-handle" aria-hidden="true"></div><header class="sheet-header"><div><span class="eyebrow" id="sheet-eyebrow">СУДОКУ</span><h2 id="sheet-title"></h2></div><button class="icon-button" id="close-sheet" aria-label="Закрыть" data-icon="close"></button></header><div id="sheet-content"></div></div></dialog>
+  <dialog id="sheet"><div class="sheet-inner"><div class="sheet-handle" aria-hidden="true"></div><header class="sheet-header"><div><span class="eyebrow" id="sheet-eyebrow">GINS СУДОКУ</span><h2 id="sheet-title"></h2></div><button class="icon-button" id="close-sheet" aria-label="Закрыть" data-icon="close"></button></header><div id="sheet-content"></div></div></dialog>
   <input type="file" id="import-file" accept="application/json,.json" hidden>
   <noscript>Для игры включите JavaScript в настройках Safari.</noscript>
   <script type="module" src="./js/app.js"></script>

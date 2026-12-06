@@ -81,6 +81,13 @@ export function complete(g, stats) {
   if (!stats.some(r=>r.id===g.id)) stats.push({id:g.id,level:g.level,elapsedMs:Math.round(g.elapsedMs),hints:g.hints,mistakes:g.mistakes??null,at:new Date().toISOString(),...themeStats(g)});
   return true;
 }
+const validMasks = a=>Array.isArray(a)&&a.length===81&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=1022&&(n&1)===0);
+const validSelection = i=>Number.isInteger(i)&&i>=0&&i<81;
+function validSnapshots(snapshots,givens){
+  return Array.isArray(snapshots)&&snapshots.length<=500&&snapshots.every(s=>
+    !!s&&validGrid(s.values)&&validMasks(s.notes)&&validMasks(s.proven)&&validSelection(s.selected)&&
+    !givens.some((v,i)=>v&&s.values[i]!==v));
+}
 export function validGame(g) {
   if (!g || typeof g.id!=='string' || g.id.length>100 || !LEVELS.some(l=>l.id===g.level)) return false;
   if([g.theme,g.themeAtStart].some(t=>t!=null&&!validTheme(t)))return false;
@@ -88,22 +95,24 @@ export function validGame(g) {
   if(g.recordedMistakes!=null&&(!g.mistakeCorrection||!Number.isInteger(g.recordedMistakes)||g.recordedMistakes<0))return false;
   if (![g.givens,g.values,g.solution].every(validGrid) || !isComplete(g.solution) || conflicts(g.givens).size) return false;
   if (g.givens.some((v,i)=>v && (g.solution[i]!==v || g.values[i]!==v))) return false;
-  const masks = a=>Array.isArray(a)&&a.length===81&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=1022&&(n&1)===0);
-  if (!masks(g.notes) || !masks(g.proven) || !Number.isFinite(g.elapsedMs) || g.elapsedMs<0 || !Number.isInteger(g.hints)||g.hints<0) return false;
-  if (!Number.isInteger(g.selected)||g.selected<0||g.selected>80||typeof g.pencil!=='boolean'||typeof g.completed!=='boolean') return false;
+  if (!validMasks(g.notes) || !validMasks(g.proven) || !Number.isFinite(g.elapsedMs) || g.elapsedMs<0 || !Number.isInteger(g.hints)||g.hints<0) return false;
+  if (!validSelection(g.selected)||typeof g.pencil!=='boolean'||typeof g.completed!=='boolean') return false;
   if (g.mistakes!=null&&(!Number.isInteger(g.mistakes)||g.mistakes<0))return false;
   if (g.completed && !isComplete(g.values)) return false;
-  if (!Array.isArray(g.history)||g.history.length>500||!g.history.every(s=>validGrid(s.values)&&masks(s.notes)&&masks(s.proven)&&Number.isInteger(s.selected)&&s.selected>=0&&s.selected<81&&!g.givens.some((v,i)=>v&&s.values[i]!==v))) return false;
+  if (!validSnapshots(g.history,g.givens)) return false;
   return true;
 }
 export function normalizeStore(raw) {
-  if (!raw || raw.schema!==1 || (raw.game!==null&&!validGame(raw.game))) throw new Error('Файл не похож на сохранение Судоку.');
+  if (!raw || raw.schema!==1 || (raw.game!==null&&!validGame(raw.game))) throw new Error('Файл не похож на сохранение GINS Судоку.');
   if (!Array.isArray(raw.stats)||raw.stats.length>100000||!raw.stats.every(s=>s&&typeof s.id==='string'&&LEVELS.some(l=>l.id===s.level)&&Number.isFinite(s.elapsedMs)&&s.elapsedMs>=0&&Number.isInteger(s.hints)&&s.hints>=0&&typeof s.at==='string'&&(s.mistakes==null||Number.isInteger(s.mistakes)&&s.mistakes>=0))) throw new Error('Повреждена статистика сохранения.');
   if(raw.stats.some(s=>[s.theme,s.themeAtStart].some(t=>t!=null&&!validTheme(t))))throw Error('Повреждено оформление в статистике.');
   const settings={...DEFAULT_SETTINGS};
   if (['graphite','paper','forest','focus-light','focus-dark','midnight','atelier','system'].includes(raw.settings?.theme)) settings.theme=raw.settings.theme;
   for(const key of ['cleanNotes','showConflicts','showMistakes','highlightPeers']) if(typeof raw.settings?.[key]==='boolean')settings[key]=raw.settings[key];
-  if(raw.game){raw.game.future??=[];if(!Array.isArray(raw.game.future)||raw.game.future.length>500||!raw.game.future.every(s=>validGrid(s.values)&&Array.isArray(s.notes)&&s.notes.length===81&&s.notes.every(n=>Number.isInteger(n)&&n>=0&&n<=1022)&&Array.isArray(s.proven)&&s.proven.length===81&&s.proven.every(n=>Number.isInteger(n)&&n>=0&&n<=1022)&&!raw.game.givens.some((v,i)=>v&&s.values[i]!==v)))throw Error('Повреждена история возврата.');}
+  if(raw.game){
+    raw.game.future??=[];
+    if(!validSnapshots(raw.game.future,raw.game.givens))throw new Error('Повреждена история возврата.');
+  }
   return {schema:1,game:raw.game,stats:raw.stats,settings};
 }
 export function formatTime(ms) {

@@ -85,3 +85,13 @@
 
 /* History actions keep their own vertical space on narrow iPhone sheets. */
 .replay-jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:10px;margin:16px 0 20px}.replay-jumps:empty{display:none}.replay-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}.replay-actions>button,.replay-jumps>button{width:100%;min-width:0;min-height:48px;margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}.replay-storage{font-size:12px;color:var(--accent);margin:0 0 16px}.study-cell{min-height:0}.study-grid{min-height:0}
+
+.game-status{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.game-status .timer{padding-left:4px}
+.mistake-count{display:inline-flex;align-items:baseline;gap:4px;color:var(--muted);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mistake-count strong{color:var(--text);font-weight:650}
+.mistake-count.has-mistakes strong{color:var(--danger)}
+.attempt-settings .sheet-section{margin:0 0 8px}
+.attempt-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.attempt-controls button{min-height:44px;padding:8px;font-size:12px}
+@media(max-width:380px){.game-status{gap:4px}.mistake-count{font-size:11px}}
