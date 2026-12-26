@@ -9,7 +9,7 @@ export function coachStep(values,proven=Array(81).fill(0),notes=null){
  for(let k=0;k<729;k++){
   const step=findStep(values,masks,started);if(!step)return null;
   const changes=step.kind==='eliminate'?step.changes.map(c=>({...c,remove:c.remove&(notes?notes[c.index]:masks[c.index])})).filter(c=>c.remove):null;
-  if(step.kind==='place'||changes.length)return {...step,...(changes?{changes}:{}),context,skipped:trace.length,trace:[...trace,...(step.trace||[])]};
+  if(step.kind==='place'||changes.length)return {...step,masks:[...masks],...(changes?{changes}:{}),context,skipped:trace.length,trace:[...trace,...(step.trace||[])]};
   trace.push(step.type+': '+step.text,...(step.trace||[]));
   applyLogicalStep(values,masks,step);
   if(performance.now()-started>900)return null;

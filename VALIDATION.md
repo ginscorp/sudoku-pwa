@@ -1,5 +1,5 @@
-# Validation / Проверки — public 2.21
+# Sudoku 2.24 · Validation / Проверки
 
-39 Node.js tests passed, including validation of the bundled puzzle catalog. On a loopback server under a nested path, Chromium in mobile emulation upgraded public 0.1.0 to 2.21 while preserving a local synthetic game, showed the local-data dialog and reopened the same 81-cell board offline. The browser check observed no account API requests. The included images illustrate the earlier public edition.
+Node.js passed 42 tests, including the full puzzle catalog. Chromium on a local server upgraded a synthetic game from public 2.21, retained the active game ID and opened its history, move review and hint explanation. All 39 lessons opened a practice board. After a simulated stylesheet download failure, the app reopened the saved game with the server offline. Physical iPhone testing is still pending.
 
-Прошли 39 тестов Node.js, включая проверку каталога задач. В мобильной эмуляции Chromium обновление 0.1.0 → 2.21 сохранило локальную вымышленную партию. После отключения сети игра открылась на том же поле. На физическом iPhone обновление публичного комплекта не тестировалось.
+Прошли 42 теста Node.js, включая проверку каталога. В Chromium на локальном сервере обновили публичную 2.21 с тестовой партией. Идентификатор сохранился, открылись история, разбор хода и объяснение подсказки. В каждом из 39 уроков открылось поле для практики. После имитации сбоя загрузки стилей игра открыла сохраненную партию при отключенном сервере. На физическом iPhone выпуск пока не проверяли.

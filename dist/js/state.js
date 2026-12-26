@@ -11,7 +11,7 @@ export function mistakeCells(g) {
 }
 export function newGame(puzzle, solution, level, sourceId, theme=null) {
   if(theme&&!validTheme(theme))throw Error('Неизвестное оформление.');
-  return {id: crypto.randomUUID(), sourceId, level, givens:[...puzzle], solution:[...solution], values:[...puzzle], notes:Array(81).fill(0), proven:Array(81).fill(0), history:[], future:[], elapsedMs:0, hints:0, mistakes:0, selected:puzzle.findIndex(n => !n), pencil:false, completed:false, startedAt:new Date().toISOString(),...(theme?{theme:{...theme},themeAtStart:{...theme}}:{})};
+  return {id: crypto.randomUUID(), sourceId, level, views:0, givens:[...puzzle], solution:[...solution], values:[...puzzle], notes:Array(81).fill(0), proven:Array(81).fill(0), history:[], future:[], elapsedMs:0, hints:0, mistakes:0, selected:puzzle.findIndex(n => !n), pencil:false, completed:false, startedAt:new Date().toISOString(),...(theme?{theme:{...theme},themeAtStart:{...theme}}:{})};
 }
 function snapshot(g) { return {values:[...g.values],notes:[...g.notes],proven:[...g.proven],selected:g.selected}; }
 function record(g) { g.future=[];g.history.push(snapshot(g)); if (g.history.length > 500) g.history.shift(); }
@@ -78,7 +78,7 @@ export function applyHint(g, step, settings) {
 export function complete(g, stats) {
   if (g.completed || !isComplete(g.values)) return false;
   g.completed=true;
-  if (!stats.some(r=>r.id===g.id)) stats.push({id:g.id,level:g.level,elapsedMs:Math.round(g.elapsedMs),hints:g.hints,mistakes:g.mistakes??null,at:new Date().toISOString(),...themeStats(g)});
+  if (!stats.some(r=>r.id===g.id)) stats.push({id:g.id,level:g.level,elapsedMs:Math.round(g.elapsedMs),hints:g.hints,mistakes:g.mistakes??null,at:new Date().toISOString(),views:g.views,...themeStats(g)});
   return true;
 }
 const validMasks = a=>Array.isArray(a)&&a.length===81&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=1022&&(n&1)===0);

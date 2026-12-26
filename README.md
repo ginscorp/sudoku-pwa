@@ -6,9 +6,9 @@
 
 [Start locally](#start-locally) · [Screenshots](#screenshots) · [How puzzles work](#how-additional-puzzles-are-checked)
 
-A standalone, offline-capable Sudoku game with guided lessons and a local move journal. Public release **2.21.0**. The interface is currently **Russian**; the documentation is available in English and Russian.
+A standalone, offline-capable Sudoku game with guided lessons and a local move journal. Public release **2.24.0**. The interface is currently **Russian**; the documentation is available in English and Russian.
 
-The 2.21 update adds a manual update check and renders only affected cells when the grid changes. The game and history are local. Screenshots below illustrate the earlier standalone interface.
+Hints now explain why alternatives fail. Review the board before a move, compare your results over time and practice all 39 lessons. A failed update keeps the existing offline version available. Games and statistics stay in your browser. Screenshots show an earlier release.
 
 ## Features
 

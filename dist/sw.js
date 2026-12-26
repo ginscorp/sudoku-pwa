@@ -1,8 +1,8 @@
-const VERSION='public-2.21.0';
+const VERSION='public-2.24.0';
 const BASE=new URL('./',self.location.href).href;
 const PREFIX='sudoku-public:'+new URL(BASE).pathname+':';
 const CACHE=PREFIX+VERSION;
-const ASSETS=["./","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","index.html","js/academy.js","js/app.js","js/catalog.js","js/coach.js","js/engine.js","js/features.js","js/hint-board.js","js/history-status.js","js/journal.js","js/lesson-examples.js","js/mistake-corrections.js","js/navigation.js","js/puzzle-worker.js","js/state.js","js/statistics.js","js/themes.js","js/training.js","manifest.webmanifest","style.css"].map(p=>new URL(p,BASE).href);
+const ASSETS=["./","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon.svg","index.html","js/academy.js","js/app.js","js/catalog.js","js/coach.js","js/why.js","js/engine.js","js/features.js","js/hint-board.js","js/history-status.js","js/journal.js","js/lesson-examples.js","js/mistake-corrections.js","js/navigation.js","js/puzzle-worker.js","js/state.js","js/statistics.js","js/themes.js","js/training.js","manifest.webmanifest","style.css"].map(p=>new URL(p,BASE).href);
 const PROTOCOL=2;
 const isUsable=response=>response instanceof Response&&response.ok;
 let preparing=null;
@@ -23,7 +23,7 @@ function prepare(){
   })().finally(()=>{preparing=null;});
   return preparing;
 }
-self.addEventListener('install',event=>event.waitUntil(prepare()));
+self.addEventListener('install',event=>event.waitUntil(prepare().then(result=>{if(!result.ready&&self.registration?.active)throw Error('Incomplete Sudoku update');})));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   await self.clients.claim();
   // Keep the previous shell for requests already handled by the preceding worker.

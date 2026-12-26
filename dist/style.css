@@ -95,3 +95,11 @@
 .attempt-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
 .attempt-controls button{min-height:44px;padding:8px;font-size:12px}
 @media(max-width:380px){.game-status{gap:4px}.mistake-count{font-size:11px}}
+
+/* Coaching and personal review */
+.reason {margin:16px 0;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--panel);line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+.reason strong {display:block;color:var(--accent);font-size:17px}
+.reason small {color:var(--muted)}
+.reason ul {list-style:none;padding:0;margin:10px 0 0}
+.reason li {padding:6px 0;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.reason button,#more-games,#signout {margin-top:10px;width:100%;min-height:44px}
